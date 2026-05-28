@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+{% block title %}Reseñas – Nexora IT Services{% endblock %}
+
+{% block head %}
+<style>
+  .reviews-page { padding: 5rem 5vw; max-width: 1180px; margin: 0 auto; }
+
+  .reviews-header { margin-bottom: 3.5rem; }
+  .reviews-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; letter-spacing:-.03em;
+    margin-bottom: 1rem;
+  }
+
+  /* Average score */
+  .score-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    display: flex; align-items:center; gap: 3rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+  .score-big {
+    text-align:center; flex-shrink:0;
+  }
+  .score-big .num {
+    font-family:var(--font-display); font-size:4rem; font-weight:800;
+    color:var(--accent); line-height:1;
+  }
+  .score-big .stars-big { font-size:1.3rem; color:#fbbf24; letter-spacing:3px; }
+  .score-big .total { font-size:.8rem; color:var(--muted); margin-top:.35rem; }
+  .score-bars { flex:1; display:flex; flex-direction:column; gap:.6rem; }
+  .score-bar-row { display:flex; align-items:center; gap:.75rem; font-size:.85rem; }
+  .score-bar-row .stars-lbl { color:var(--muted); width:30px; text-align:right; }
+  .score-bar-track { flex:1; height:8px; background:var(--surface2); border-radius:4px; overflow:hidden; }
+  .score-bar-fill { height:100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius:4px; }
+  .score-bar-row .count { color:var(--muted); width:24px; }
+
+  /* Reviews masonry-like grid */
+  .reviews-list {
+    columns: 2; column-gap: 1.5rem; margin-bottom: 4rem;
+  }
+  .review-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+    break-inside: avoid;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .review-item:hover { border-color:rgba(0,229,255,.3); transform:translateY(-3px); }
+  .review-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem; }
+  .review-stars { color:#fbbf24; font-size:.95rem; letter-spacing:2px; }
+  .review-date { font-size:.75rem; color:var(--muted); }
+  .review-text { color:var(--muted); font-size:.9rem; line-height:1.75; font-style:italic; margin-bottom:1.25rem; }
+  .review-text::before { content:'"'; }
+  .review-text::after  { content:'"'; }
+  .review-author-row { display:flex; align-items:center; gap:.75rem; }
+  .review-avatar {
+    width:38px; height:38px; border-radius:50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:.9rem; color:var(--bg); flex-shrink:0;
+  }
+  .review-name { font-weight:600; font-size:.875rem; }
+  .review-company { font-size:.78rem; color:var(--muted); }
+
+  /* No reviews placeholder */
+  .no-reviews {
+    text-align:center; padding: 4rem 2rem;
+    color: var(--muted);
+  }
+  .no-reviews .icon { font-size:3rem; margin-bottom:1rem; }
+
+  /* Submit form */
+  .submit-review {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    max-width: 720px; margin: 0 auto;
+  }
+  .submit-review h2 {
+    font-family:var(--font-display); font-weight:800;
+    font-size:1.5rem; letter-spacing:-.02em;
+    margin-bottom: .5rem;
+  }
+  .submit-review > p { color:var(--muted); margin-bottom:2rem; font-size:.9rem; }
+
+  /* Star rating input */
+  .star-rating { display:flex; flex-direction:row-reverse; justify-content:flex-end; gap:.25rem; margin-bottom:1.5rem; }
+  .star-rating input { display:none; }
+  .star-rating label {
+    font-size:2rem; cursor:pointer; color:var(--surface2);
+    transition: color .15s;
+  }
+  .star-rating input:checked ~ label,
+  .star-rating label:hover,
+  .star-rating label:hover ~ label { color:#fbbf24; }
+
+  .btn-submit { width:100%; justify-content:center; padding:15px; font-size:1rem; }
+
+  @media (max-width:768px) {
+    .reviews-list { columns: 1; }
+    .score-banner { flex-direction:column; gap:1.5rem; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="reviews-page">
+
+  <div class="reviews-header">
+    <div class="badge">Reseñas de Clientes</div>
+    <h1>Lo que dicen quienes<br>trabajan con nosotros</h1>
+    <p class="section-sub">Opiniones reales de clientes reales. Sin filtros, sin curaduría de conveniencia.</p>
+  </div>
+
+  <!-- Average score -->
+  {% if reviews %}
+  {% set avg = (reviews | map(attribute='valoracion') | sum) / reviews|length %}
+  <div class="score-banner">
+    <div class="score-big">
+      <div class="num">{{ "%.1f"|format(avg) }}</div>
+      <div class="stars-big">{% for i in range(avg|round|int) %}★{% endfor %}</div>
+      <div class="total">{{ reviews|length }} reseña{% if reviews|length != 1 %}s{% endif %}</div>
+    </div>
+    <div class="score-bars">
+      {% for star in [5,4,3,2,1] %}
+      {% set cnt = reviews | selectattr('valoracion', 'equalto', star) | list | length %}
+      {% set pct = (cnt / reviews|length * 100) if reviews|length > 0 else 0 %}
+      <div class="score-bar-row">
+        <span class="stars-lbl">{{ star }}★</span>
+        <div class="score-bar-track"><div class="score-bar-fill" style="width:{{ pct }}%"></div></div>
+        <span class="count">{{ cnt }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Reviews grid -->
+  {% if reviews %}
+  <div class="reviews-list">
+    {% for r in reviews %}
+    <div class="review-item">
+      <div class="review-top">
+        <div class="review-stars">{% for i in range(r.valoracion) %}★{% endfor %}{% for i in range(5-r.valoracion) %}☆{% endfor %}</div>
+        <div class="review-date">{{ r.created_at.strftime('%b %Y') if r.created_at else '' }}</div>
+      </div>
+      <div class="review-text">{{ r.comentario }}</div>
+      <div class="review-author-row">
+        <div class="review-avatar">{{ r.nombre[0].upper() }}</div>
+        <div>
+          <div class="review-name">{{ r.nombre }}</div>
+          <div class="review-company">{% if r.cargo %}{{ r.cargo }}{% if r.empresa %}, {% endif %}{% endif %}{{ r.empresa or '' }}</div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="no-reviews">
+    <div class="icon">💬</div>
+    <p>Todavía no hay reseñas publicadas. ¡Sé el primero en compartir tu experiencia!</p>
+  </div>
+  {% endif %}
+
+  <!-- Submit form -->
+  <div class="submit-review" id="dejar-resena">
+    <h2>¿Has trabajado con nosotros?</h2>
+    <p>Comparte tu experiencia. Tu opinión nos ayuda a mejorar y a que otros empresarios tomen decisiones informadas.</p>
+
+    <form method="POST" action="{{ url_for('resenas') }}">
+      <div class="form-group">
+        <label>Tu valoración <span class="req">*</span></label>
+        <div class="star-rating">
+          <input type="radio" id="s5" name="valoracion" value="5" checked>
+          <label for="s5" title="5 estrellas">★</label>
+          <input type="radio" id="s4" name="valoracion" value="4">
+          <label for="s4" title="4 estrellas">★</label>
+          <input type="radio" id="s3" name="valoracion" value="3">
+          <label for="s3" title="3 estrellas">★</label>
+          <input type="radio" id="s2" name="valoracion" value="2">
+          <label for="s2" title="2 estrellas">★</label>
+          <input type="radio" id="s1" name="valoracion" value="1">
+          <label for="s1" title="1 estrella">★</label>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Tu nombre <span class="req">*</span></label>
+          <input type="text" name="nombre" class="form-control" placeholder="María Sánchez" required>
+        </div>
+        <div class="form-group">
+          <label>Tu cargo</label>
+          <input type="text" name="cargo" class="form-control" placeholder="CTO, Directora de IT...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Empresa</label>
+        <input type="text" name="empresa" class="form-control" placeholder="Tu empresa SL">
+      </div>
+      <div class="form-group">
+        <label>Tu experiencia <span class="req">*</span></label>
+        <textarea name="comentario" class="form-control" style="min-height:130px;"
+          placeholder="Cuéntanos tu experiencia trabajando con Nexora. ¿Qué problema resolvisteis? ¿Qué destacarías?" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-submit">Publicar Reseña →</button>
+      <p style="font-size:.78rem; color:var(--muted); margin-top:.75rem; text-align:center;">
+        Las reseñas se publican tras una breve revisión editorial (24–48h).
+      </p>
+    </form>
+  </div>
+</div>
+{% endblock %}

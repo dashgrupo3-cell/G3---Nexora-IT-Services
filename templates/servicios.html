@@ -1,0 +1,326 @@
+{% extends 'base.html' %}
+{% block title %}Servicios – Nexora IT Services{% endblock %}
+
+{% block head %}
+<style>
+  .page-hero {
+    padding: 6rem 5vw 4rem;
+    border-bottom: 1px solid var(--border);
+    position:relative; overflow:hidden;
+  }
+  .page-hero::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 80% 60% at 80% 50%, rgba(0,229,255,.06) 0%, transparent 60%);
+  }
+  .page-hero-content { position:relative; }
+
+  .services-full { padding: 5rem 5vw; }
+  .service-block {
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem;
+    align-items: start; padding: 4rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .service-block:last-child { border-bottom:none; }
+  .service-block.reverse { direction: rtl; }
+  .service-block.reverse > * { direction: ltr; }
+  .service-info { position:sticky; top: 5rem; }
+  .service-big-icon {
+    width: 72px; height: 72px; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(0,229,255,.15), rgba(123,97,255,.15));
+    border: 1px solid rgba(0,229,255,.2);
+    display:flex; align-items:center; justify-content:center;
+    font-size: 2rem; margin-bottom: 1.5rem;
+  }
+  .service-info h2 {
+    font-family: var(--font-display); font-weight:800;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    letter-spacing:-.03em; margin-bottom:1rem;
+  }
+  .service-info p { color:var(--muted); line-height:1.75; margin-bottom:1.5rem; }
+  .features-list { list-style:none; display:flex; flex-direction:column; gap:.75rem; }
+  .features-list li {
+    display:flex; align-items:flex-start; gap:.75rem;
+    font-size:.9rem; color:var(--muted);
+  }
+  .features-list li::before {
+    content:'→'; color:var(--accent); font-weight:700; flex-shrink:0; margin-top:1px;
+  }
+  .plan-cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .plan-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .plan-card.featured {
+    border-color: rgba(0,229,255,.4);
+    background: linear-gradient(135deg, rgba(0,229,255,.06), rgba(123,97,255,.04));
+  }
+  .plan-card:hover { transform:translateY(-4px); border-color:rgba(0,229,255,.35); }
+  .plan-name {
+    font-family:var(--font-display); font-weight:700; font-size:.95rem;
+    text-transform:uppercase; letter-spacing:.05em; color:var(--accent);
+    margin-bottom:.5rem;
+  }
+  .plan-desc { color:var(--muted); font-size:.85rem; line-height:1.6; }
+  .plan-features { margin-top:1rem; display:flex; flex-direction:column; gap:.4rem; }
+  .plan-features span { font-size:.82rem; color:var(--muted); display:flex; gap:.5rem; }
+  .plan-features span::before { content:'✓'; color:var(--success); font-weight:700; }
+
+  @media (max-width:900px) {
+    .service-block { grid-template-columns:1fr; direction:ltr; }
+    .service-block.reverse { direction:ltr; }
+    .plan-cards { grid-template-columns:1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-content container">
+    <div class="badge">Catálogo de Servicios</div>
+    <h1 class="section-heading">Soluciones IT diseñadas<br>para escalar contigo</h1>
+    <p class="section-sub">Cada empresa es diferente. Nuestros servicios se adaptan a tu realidad, tamaño y objetivos. Exploramos, diseñamos y ejecutamos juntos.</p>
+  </div>
+</section>
+
+<div class="services-full container">
+
+  <!-- Cloud -->
+  <div class="service-block" id="cloud">
+    <div class="service-info">
+      <div class="service-big-icon">☁️</div>
+      <div class="badge">Cloud &amp; Infraestructura</div>
+      <h2>Tu infraestructura en la nube, sin dolores de cabeza</h2>
+      <p>Diseñamos, migramos y gestionamos entornos cloud de alta disponibilidad en AWS, Azure y Google Cloud. Desde startups hasta grupos empresariales con múltiples filiales.</p>
+      <ul class="features-list">
+        <li>Auditoría y diseño de arquitectura cloud</li>
+        <li>Migración lift-and-shift y re-arquitectura</li>
+        <li>Optimización de costes (FinOps)</li>
+        <li>Kubernetes, Docker y orquestación de contenedores</li>
+        <li>Monitorización 24/7 con alertas inteligentes</li>
+        <li>Backup, DRP y recuperación ante desastres</li>
+      </ul>
+      <br>
+      <a href="{{ url_for('cita') }}" class="btn btn-primary" style="margin-top:.5rem">Solicitar Presentación →</a>
+    </div>
+    <div class="plan-cards">
+      <div class="plan-card">
+        <div class="plan-name">Cloud Starter</div>
+        <div class="plan-desc">Para pymes que dan sus primeros pasos en la nube con presupuesto controlado.</div>
+        <div class="plan-features">
+          <span>Migración básica</span>
+          <span>1 entorno gestionado</span>
+          <span>Monitorización horaria</span>
+          <span>Soporte 8h/5d</span>
+        </div>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-name">Cloud Pro</div>
+        <div class="plan-desc">Multi-cloud, alta disponibilidad y optimización continua de costes.</div>
+        <div class="plan-features">
+          <span>Multi-cloud / Hybrid</span>
+          <span>Entornos ilimitados</span>
+          <span>Monitorización en tiempo real</span>
+          <span>Soporte 24/7</span>
+          <span>FinOps mensual</span>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Cloud Enterprise</div>
+        <div class="plan-desc">Para grandes organizaciones con requisitos de compliance y SLAs exigentes.</div>
+        <div class="plan-features">
+          <span>Arquitectura dedicada</span>
+          <span>SLA 99.99%</span>
+          <span>CISO virtual incluido</span>
+          <span>TAM asignado</span>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Consultoría Cloud</div>
+        <div class="plan-desc">Auditoría y roadmap sin compromiso de gestión mensual.</div>
+        <div class="plan-features">
+          <span>Assessment completo</span>
+          <span>Roadmap 12 meses</span>
+          <span>Entregables detallados</span>
+          <span>Sesión de presentación</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cybersecurity -->
+  <div class="service-block reverse" id="ciberseguridad">
+    <div class="service-info">
+      <div class="service-big-icon">🔐</div>
+      <div class="badge">Ciberseguridad</div>
+      <h2>Protección proactiva antes de que ocurra el incidente</h2>
+      <p>No esperamos a que te ataquen. Identificamos vulnerabilidades, monitorizamos amenazas en tiempo real y respondemos con protocolos probados. Tu negocio, blindado.</p>
+      <ul class="features-list">
+        <li>Pentesting y auditorías de seguridad</li>
+        <li>SOC gestionado 24/7 (SIEM, EDR)</li>
+        <li>Gestión de identidades y accesos (IAM/PAM)</li>
+        <li>Cumplimiento GDPR, ISO 27001, ENS</li>
+        <li>Formación en concienciación de seguridad</li>
+        <li>Respuesta ante incidentes (IR) y forense digital</li>
+      </ul>
+      <br>
+      <a href="{{ url_for('cita') }}" class="btn btn-primary" style="margin-top:.5rem">Solicitar Presentación →</a>
+    </div>
+    <div class="plan-cards">
+      <div class="plan-card">
+        <div class="plan-name">Security Audit</div>
+        <div class="plan-desc">Pentesting y auditoría puntual para conocer tu nivel de exposición.</div>
+        <div class="plan-features">
+          <span>Pentesting externo/interno</span>
+          <span>Informe ejecutivo + técnico</span>
+          <span>Plan de remediación</span>
+        </div>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-name">SOC Gestionado</div>
+        <div class="plan-desc">Centro de Operaciones de Seguridad como servicio, 24/7/365.</div>
+        <div class="plan-features">
+          <span>SIEM centralizado</span>
+          <span>Detección y respuesta (EDR)</span>
+          <span>Alertas en tiempo real</span>
+          <span>Informes mensuales</span>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Compliance</div>
+        <div class="plan-desc">Acompañamiento hasta la certificación ISO 27001 / ENS.</div>
+        <div class="plan-features">
+          <span>GAP Analysis</span>
+          <span>Documentación normativa</span>
+          <span>Auditoría interna</span>
+          <span>Acompañamiento certificador</span>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Awareness</div>
+        <div class="plan-desc">Formación y simulaciones de phishing para tu equipo.</div>
+        <div class="plan-features">
+          <span>Cursos interactivos</span>
+          <span>Simulaciones phishing</span>
+          <span>Métricas de progreso</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dev -->
+  <div class="service-block" id="desarrollo">
+    <div class="service-info">
+      <div class="service-big-icon">💻</div>
+      <div class="badge">Desarrollo a Medida</div>
+      <h2>Software que se adapta a ti, no al revés</h2>
+      <p>Construimos aplicaciones web, APIs, integraciones y automatizaciones diseñadas exactamente para tus procesos. Tecnología moderna, código limpio y equipos con experiencia real.</p>
+      <ul class="features-list">
+        <li>Aplicaciones web y portales corporativos</li>
+        <li>APIs REST y GraphQL</li>
+        <li>Integraciones ERP/CRM (SAP, Salesforce, Dynamics)</li>
+        <li>Automatizaciones de procesos (RPA, n8n, Zapier)</li>
+        <li>Mantenimiento evolutivo y correctivo</li>
+        <li>DevOps y CI/CD pipelines</li>
+      </ul>
+      <br>
+      <a href="{{ url_for('cita') }}" class="btn btn-primary" style="margin-top:.5rem">Solicitar Presentación →</a>
+    </div>
+    <div class="plan-cards">
+      <div class="plan-card">
+        <div class="plan-name">Proyecto Fijo</div>
+        <div class="plan-desc">Alcance definido, precio cerrado y entrega garantizada en plazo.</div>
+        <div class="plan-features">
+          <span>Discovery y propuesta</span>
+          <span>Sprints quincenales</span>
+          <span>QA incluido</span>
+          <span>Garantía 6 meses</span>
+        </div>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-name">Equipo Dedicado</div>
+        <div class="plan-desc">Amplia tu equipo con nuestros devs senior sin costes de contratación.</div>
+        <div class="plan-features">
+          <span>Perfiles full-stack</span>
+          <span>Integración en tu metodología</span>
+          <span>Incorporación en 2 semanas</span>
+          <span>Flexibilidad de ramp-up/down</span>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Mantenimiento</div>
+        <div class="plan-desc">Soporte evolutivo y correctivo para tus aplicaciones existentes.</div>
+        <div class="plan-features">
+          <span>Bolsa de horas mensual</span>
+          <span>SLA de respuesta</span>
+          <span>Actualizaciones de seguridad</span>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Automatización</div>
+        <div class="plan-desc">Eliminamos tareas repetitivas con RPA e integraciones inteligentes.</div>
+        <div class="plan-features">
+          <span>Mapeo de procesos</span>
+          <span>Implantación RPA</span>
+          <span>ROI documentado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Support -->
+  <div class="service-block reverse" id="soporte">
+    <div class="service-info">
+      <div class="service-big-icon">🛡️</div>
+      <div class="badge">Soporte Gestionado</div>
+      <h2>Tu equipo IT externo, siempre disponible</h2>
+      <p>Helpdesk, monitorización proactiva, gestión de parches y mantenimiento preventivo. Para empresas que quieren IT de calidad sin los costes de tenerlo en plantilla.</p>
+      <ul class="features-list">
+        <li>Helpdesk L1/L2/L3 multimodo</li>
+        <li>Gestión de parches y actualizaciones</li>
+        <li>Monitorización proactiva de sistemas</li>
+        <li>Gestión de proveedores IT</li>
+        <li>ITSM (ticketing, catálogo de servicios)</li>
+        <li>Informes mensuales de actividad y KPIs</li>
+      </ul>
+      <br>
+      <a href="{{ url_for('cita') }}" class="btn btn-primary" style="margin-top:.5rem">Solicitar Presentación →</a>
+    </div>
+    <div class="plan-cards">
+      <div class="plan-card"><div class="plan-name">Essential</div><div class="plan-desc">Helpdesk básico 8/5 para empresas de hasta 50 puestos.</div><div class="plan-features"><span>Ticket y email</span><span>SLA 4h resolución</span><span>Informe trimestral</span></div></div>
+      <div class="plan-card featured"><div class="plan-name">Business</div><div class="plan-desc">Soporte completo 12/5 con monitorización proactiva.</div><div class="plan-features"><span>Ticket, email, teléfono</span><span>SLA 2h resolución</span><span>Monitorización</span><span>Informe mensual</span></div></div>
+      <div class="plan-card"><div class="plan-name">Premium 24/7</div><div class="plan-desc">Cobertura total con guardia permanente y TAM dedicado.</div><div class="plan-features"><span>24/7/365</span><span>SLA 30min críticos</span><span>TAM asignado</span><span>QBR trimestral</span></div></div>
+      <div class="plan-card"><div class="plan-name">Onsite</div><div class="plan-desc">Técnico presencial en tus oficinas los días que necesites.</div><div class="plan-features"><span>1-5 días/semana</span><span>Perfil júnior o sénior</span><span>Rotación incluida</span></div></div>
+    </div>
+  </div>
+
+  <!-- AI -->
+  <div class="service-block" id="ia">
+    <div class="service-info">
+      <div class="service-big-icon">🤖</div>
+      <div class="badge">IA &amp; Automatización</div>
+      <h2>Inteligencia artificial aplicada a tu negocio, hoy</h2>
+      <p>No hablamos de IA del futuro. Implementamos soluciones de IA que generan ROI real ahora mismo: predicción, automatización, asistentes y análisis avanzado.</p>
+      <ul class="features-list">
+        <li>Chatbots y asistentes virtuales empresariales</li>
+        <li>Modelos de predicción y forecasting</li>
+        <li>Procesamiento de documentos (OCR + LLM)</li>
+        <li>Integración de LLMs en flujos de trabajo</li>
+        <li>Computer Vision para control de calidad</li>
+        <li>MLOps y mantenimiento de modelos en producción</li>
+      </ul>
+      <br>
+      <a href="{{ url_for('cita') }}" class="btn btn-primary" style="margin-top:.5rem">Solicitar Presentación →</a>
+    </div>
+    <div class="plan-cards">
+      <div class="plan-card"><div class="plan-name">IA Discovery</div><div class="plan-desc">Identificamos los mejores casos de uso de IA en tu empresa.</div><div class="plan-features"><span>Workshop 2 días</span><span>Mapa de oportunidades</span><span>Business case</span></div></div>
+      <div class="plan-card featured"><div class="plan-name">IA Pilot</div><div class="plan-desc">Prototipo funcional en 6 semanas para validar ROI antes de escalar.</div><div class="plan-features"><span>Caso de uso definido</span><span>MVP en 6 semanas</span><span>Métricas de validación</span><span>Roadmap de escalado</span></div></div>
+      <div class="plan-card"><div class="plan-name">IA Scale</div><div class="plan-desc">Despliegue en producción con MLOps y monitorización continua.</div><div class="plan-features"><span>Pipeline MLOps</span><span>Reentrenamiento automático</span><span>Dashboards de rendimiento</span></div></div>
+      <div class="plan-card"><div class="plan-name">Asistente Empresarial</div><div class="plan-desc">Chatbot con LLM integrado en tu documentación y sistemas.</div><div class="plan-features"><span>Fine-tuning / RAG</span><span>Integración Slack/Teams</span><span>Control de accesos</span></div></div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
