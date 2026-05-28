@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Nexora IT Services{% endblock %}</title>
+
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── CSS Variables ─────────────────────────────────────── */
+    :root {
+      --bg:        #07090f;
+      --surface:   #0d1117;
+      --surface2:  #131820;
+      --border:    rgba(255,255,255,.08);
+      --accent:    #00e5ff;
+      --accent2:   #7b61ff;
+      --text:      #e8eaf0;
+      --muted:     #7a8499;
+      --danger:    #ff4d6d;
+      --success:   #00d68f;
+
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+      --radius:  12px;
+      --radius-lg: 20px;
+      --transition: .25s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Nav ───────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 68px;
+      background: rgba(7,9,15,.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -.02em;
+      color: var(--text);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-logo .dot { width:8px; height:8px; border-radius:50%; background:var(--accent);
+      box-shadow: 0 0 10px var(--accent); display: inline-block; }
+
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a {
+      font-size: .9rem; font-weight: 500; color: var(--muted);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px;
+      background: var(--accent); border-radius:2px;
+      transition: width var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-cta {
+      padding: 9px 22px;
+      background: var(--accent);
+      color: var(--bg) !important;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .875rem;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .nav-cta:hover { opacity:.88; transform: translateY(-1px); }
+    .nav-cta::after { display:none !important; }
+
+    /* Hamburger */
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--text);
+      border-radius:2px; transition: all .3s; }
+
+    /* ── Main content offset ─────────────────────────────── */
+    main { padding-top: 68px; min-height: 100vh; }
+
+    /* ── Flash messages ──────────────────────────────────── */
+    .flash-container {
+      position: fixed; top: 80px; right: 24px; z-index: 200;
+      display: flex; flex-direction: column; gap: 10px;
+      max-width: 360px;
+    }
+    .flash {
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      font-size: .9rem;
+      font-weight: 500;
+      animation: slideIn .35s cubic-bezier(.4,0,.2,1);
+      display: flex; align-items: center; gap: 10px;
+      border: 1px solid;
+    }
+    .flash.success {
+      background: rgba(0,214,143,.12);
+      border-color: rgba(0,214,143,.35);
+      color: var(--success);
+    }
+    .flash.error {
+      background: rgba(255,77,109,.12);
+      border-color: rgba(255,77,109,.35);
+      color: var(--danger);
+    }
+    @keyframes slideIn {
+      from { opacity:0; transform: translateX(30px); }
+      to   { opacity:1; transform: translateX(0); }
+    }
+
+    /* ── Footer ─────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 5vw 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-brand { display:flex; flex-direction:column; gap:.75rem; }
+    .footer-brand p { color:var(--muted); font-size:.875rem; max-width: 260px; }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size:.8rem; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--muted); margin-bottom: 1rem;
+    }
+    .footer-col a {
+      display:block; color:var(--muted); font-size:.875rem;
+      margin-bottom:.5rem; transition: color var(--transition);
+    }
+    .footer-col a:hover { color:var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 5vw;
+      display: flex; justify-content:space-between; align-items:center;
+      font-size:.8rem; color:var(--muted);
+    }
+    .footer-bottom span { color:var(--accent); }
+
+    /* ── Shared utilities ────────────────────────────────── */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 5vw; }
+
+    .btn {
+      display: inline-flex; align-items:center; gap:8px;
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+    }
+    .btn-primary:hover { opacity:.85; transform:translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,229,255,.25); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color:var(--accent); }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: rgba(0,229,255,.1);
+      color: var(--accent);
+      border: 1px solid rgba(0,229,255,.25);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* Form shared styles */
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display:block;
+      font-size:.85rem; font-weight:500;
+      color:var(--muted); margin-bottom:.5rem;
+    }
+    .form-group label .req { color:var(--accent); }
+    .form-control {
+      width:100%;
+      padding: 12px 16px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: .9rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,229,255,.12);
+    }
+    textarea.form-control { resize: vertical; min-height: 120px; }
+    select.form-control { appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237a8499' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; }
+
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+
+    /* ── Mobile nav ─────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hamburger { display:flex; }
+      .nav-links {
+        position:fixed; top:68px; left:0; right:0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction:column; align-items:flex-start;
+        padding: 1.5rem 5vw;
+        gap: 1rem;
+        transform: translateY(-110%);
+        transition: transform .35s cubic-bezier(.4,0,.2,1);
+      }
+      .nav-links.open { transform: translateY(0); }
+      footer { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; gap:.5rem; text-align:center; }
+      .grid-2 { grid-template-columns:1fr; }
+    }
+  </style>
+
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+<!-- ── Navigation ──────────────────────────────────────── -->
+<nav>
+  <a href="{{ url_for('index') }}" class="nav-logo">
+    <span class="dot"></span>
+    Nexora <span>IT</span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="{{ url_for('index') }}"        {% if request.endpoint == 'index' %}class="active"{% endif %}>Inicio</a>
+    <a href="{{ url_for('servicios') }}"    {% if request.endpoint == 'servicios' %}class="active"{% endif %}>Servicios</a>
+    <a href="{{ url_for('casos_exito') }}"  {% if request.endpoint == 'casos_exito' %}class="active"{% endif %}>Casos de Éxito</a>
+    <a href="{{ url_for('resenas') }}"      {% if request.endpoint == 'resenas' %}class="active"{% endif %}>Reseñas</a>
+    <a href="{{ url_for('contacto') }}"     {% if request.endpoint == 'contacto' %}class="active"{% endif %}>Contacto</a>
+    <a href="{{ url_for('cita') }}" class="nav-cta">Pedir Cita</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── Flash messages ──────────────────────────────────── -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+      {% for cat, msg in messages %}
+        <div class="flash {{ cat }}">
+          {% if cat == 'success' %}✓{% else %}✕{% endif %}
+          {{ msg }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- ── Page content ─────────────────────────────────────── -->
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer>
+  <div class="footer-brand">
+    <div class="nav-logo"><span class="dot"></span>Nexora <span style="color:var(--accent)">IT</span></div>
+    <p>Soluciones tecnológicas avanzadas para empresas que quieren crecer sin límites.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Servicios</h4>
+    <a href="{{ url_for('servicios') }}#cloud">Cloud &amp; Infraestructura</a>
+    <a href="{{ url_for('servicios') }}#ciberseguridad">Ciberseguridad</a>
+    <a href="{{ url_for('servicios') }}#desarrollo">Desarrollo a Medida</a>
+    <a href="{{ url_for('servicios') }}#soporte">Soporte Gestionado</a>
+    <a href="{{ url_for('servicios') }}#ia">IA &amp; Automatización</a>
+  </div>
+  <div class="footer-col">
+    <h4>Empresa</h4>
+    <a href="{{ url_for('casos_exito') }}">Casos de Éxito</a>
+    <a href="{{ url_for('resenas') }}">Reseñas</a>
+    <a href="{{ url_for('contacto') }}">Contacto</a>
+    <a href="{{ url_for('cita') }}">Pedir Cita</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 <span>Nexora IT Services</span>. Todos los derechos reservados.</span>
+  <span>Barcelona · Madrid · Valencia</span>
+</div>
+
+<script>
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  // Auto-hide flash messages
+  setTimeout(() => {
+    document.querySelectorAll('.flash').forEach(el => {
+      el.style.transition = 'opacity .5s'; el.style.opacity = '0';
+      setTimeout(() => el.remove(), 500);
+    });
+  }, 4500);
+</script>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

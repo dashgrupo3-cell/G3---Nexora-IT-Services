@@ -1,0 +1,350 @@
+{% extends 'base.html' %}
+
+{% block title %}Nexora IT Services – Tecnología que impulsa tu negocio{% endblock %}
+
+{% block head %}
+<style>
+  /* ── Hero ──────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 7rem 5vw 5rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(0,229,255,.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 10% 80%, rgba(123,97,255,.06) 0%, transparent 55%);
+  }
+  .hero-grid {
+    position: absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 100% 80% at 50% 0%, black 40%, transparent 100%);
+  }
+  .hero-content { position:relative; z-index:1; max-width: 720px; }
+  .hero-eyebrow {
+    display: flex; align-items:center; gap:10px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow-line {
+    width: 32px; height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .hero-eyebrow span {
+    font-size:.8rem; font-weight:600; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.0;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style:normal; color:var(--accent); }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    max-width: 560px;
+  }
+  .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+  .hero-stats {
+    position: absolute; right: 5vw; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction:column; gap:1.5rem;
+    z-index:1;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 2rem;
+    text-align:center;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .stat-card:hover { border-color: var(--accent); transform:translateY(-4px); }
+  .stat-card .num {
+    font-family:var(--font-display); font-size:2.5rem; font-weight:800;
+    color:var(--accent); line-height:1;
+  }
+  .stat-card .lbl { font-size:.8rem; color:var(--muted); margin-top:.25rem; }
+
+  /* ── Services preview ────────────────────────────────── */
+  .services-section {
+    padding: 6rem 5vw;
+    border-top: 1px solid var(--border);
+  }
+  .section-header { margin-bottom: 3.5rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: border-color var(--transition), transform var(--transition);
+    position: relative; overflow:hidden;
+  }
+  .service-card::before {
+    content:''; position:absolute; top:0; left:0; right:0;
+    height:2px; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity:0; transition: opacity var(--transition);
+  }
+  .service-card:hover { border-color: rgba(0,229,255,.3); transform:translateY(-6px); }
+  .service-card:hover::before { opacity:1; }
+  .service-icon {
+    width:52px; height:52px;
+    border-radius: 14px;
+    background: rgba(0,229,255,.1);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:1.25rem; font-size:1.5rem;
+  }
+  .service-card h3 {
+    font-family:var(--font-display); font-weight:700; font-size:1.1rem;
+    margin-bottom:.6rem;
+  }
+  .service-card p { color:var(--muted); font-size:.875rem; line-height:1.65; }
+  .service-card-link {
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:.85rem; font-weight:600; color:var(--accent);
+    margin-top:1.25rem;
+    transition: gap var(--transition);
+  }
+  .service-card-link:hover { gap:10px; }
+
+  /* ── Cases teaser ──────────────────────────────────── */
+  .cases-section {
+    padding: 6rem 5vw;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .cases-grid {
+    display:grid; grid-template-columns: repeat(3,1fr); gap:1.5rem;
+    margin-top: 3rem;
+  }
+  .case-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .case-card:hover { border-color:rgba(123,97,255,.4); transform:translateY(-4px); }
+  .case-tag {
+    display:inline-block; padding:3px 12px; border-radius:100px;
+    font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    background: rgba(123,97,255,.12); color:var(--accent2);
+    border: 1px solid rgba(123,97,255,.25); margin-bottom:1rem;
+  }
+  .case-card h3 { font-family:var(--font-display); font-size:1rem; font-weight:700; margin-bottom:.5rem; }
+  .case-card p { color:var(--muted); font-size:.875rem; }
+  .case-result {
+    margin-top:1rem; padding-top:1rem;
+    border-top:1px solid var(--border);
+    font-size:.85rem; font-weight:600; color:var(--success);
+  }
+
+  /* ── Reviews strip ─────────────────────────────────── */
+  .reviews-section { padding: 6rem 5vw; }
+  .reviews-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem;
+  }
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:1.75rem;
+  }
+  .stars { color:#fbbf24; font-size:1rem; margin-bottom:1rem; letter-spacing:2px; }
+  .review-card blockquote {
+    color:var(--muted); font-size:.9rem; line-height:1.7;
+    font-style:italic; margin-bottom:1.25rem;
+  }
+  .review-author { font-weight:600; font-size:.875rem; }
+  .review-author small { display:block; color:var(--muted); font-weight:400; font-size:.8rem; }
+
+  /* ── CTA banner ────────────────────────────────────── */
+  .cta-section {
+    padding: 6rem 5vw;
+    text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .cta-section::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(0,229,255,.06) 0%, transparent 70%);
+  }
+  .cta-section h2 {
+    font-family:var(--font-display); font-size:clamp(2rem,4vw,3rem);
+    font-weight:800; letter-spacing:-.03em; margin-bottom:1rem; position:relative;
+  }
+  .cta-section p { color:var(--muted); font-size:1.05rem; margin-bottom:2rem; position:relative; }
+  .cta-actions { display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; position:relative; }
+
+  @media (max-width:900px) {
+    .services-grid, .cases-grid, .reviews-grid { grid-template-columns:1fr; }
+    .hero-stats { display:none; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero ─────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>IT Services &amp; Consulting</span>
+    </div>
+    <h1>Tecnología que <em>acelera</em> tu negocio</h1>
+    <p>Somos el socio tecnológico que las empresas eligen cuando quieren escalar con seguridad, eficiencia y sin fricciones. Infraestructura cloud, ciberseguridad, desarrollo a medida e IA aplicada.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('cita') }}" class="btn btn-primary">Solicitar Cita →</a>
+      <a href="{{ url_for('servicios') }}" class="btn btn-ghost">Ver Servicios</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="num">150+</div>
+      <div class="lbl">Clientes activos</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">99.97%</div>
+      <div class="lbl">Uptime garantizado</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">8 años</div>
+      <div class="lbl">De experiencia</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Services preview ────────────────────────────────── -->
+<section class="services-section">
+  <div class="section-header">
+    <div class="badge">Nuestros Servicios</div>
+    <h2 class="section-heading">Todo lo que tu empresa necesita,<br>en un solo partner</h2>
+    <p class="section-sub">De la estrategia cloud a la automatización con IA. Soluciones escalables, soporte 24/7 y sin letra pequeña.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">☁️</div>
+      <h3>Cloud &amp; Infraestructura</h3>
+      <p>Migración, diseño y gestión de entornos cloud (AWS, Azure, GCP). Alta disponibilidad y costes optimizados.</p>
+      <a href="{{ url_for('servicios') }}#cloud" class="service-card-link">Saber más →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔐</div>
+      <h3>Ciberseguridad</h3>
+      <p>Auditorías, pentesting, SOC gestionado y planes de respuesta ante incidentes para mantener tu negocio protegido.</p>
+      <a href="{{ url_for('servicios') }}#ciberseguridad" class="service-card-link">Saber más →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💻</div>
+      <h3>Desarrollo a Medida</h3>
+      <p>Aplicaciones web, APIs, integraciones y automatizaciones diseñadas exactamente para tus procesos de negocio.</p>
+      <a href="{{ url_for('servicios') }}#desarrollo" class="service-card-link">Saber más →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛡️</div>
+      <h3>Soporte Gestionado</h3>
+      <p>Helpdesk, monitorización proactiva y mantenimiento preventivo. Tu equipo IT externo disponible 24/7.</p>
+      <a href="{{ url_for('servicios') }}#soporte" class="service-card-link">Saber más →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤖</div>
+      <h3>IA &amp; Automatización</h3>
+      <p>Implementa IA en tus flujos de trabajo: análisis predictivo, chatbots empresariales y RPA para eliminar tareas repetitivas.</p>
+      <a href="{{ url_for('servicios') }}#ia" class="service-card-link">Saber más →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Data &amp; Analytics</h3>
+      <p>Dashboards, data warehouses y pipelines de datos que convierten tus datos en decisiones de negocio acertadas.</p>
+      <a href="{{ url_for('servicios') }}#data" class="service-card-link">Saber más →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Cases teaser ────────────────────────────────────── -->
+<section class="cases-section">
+  <div class="section-header">
+    <div class="badge">Casos de Éxito</div>
+    <h2 class="section-heading">Resultados reales,<br>clientes reales</h2>
+    <p class="section-sub">Proyectos que transformaron organizaciones. Sin humo, con métricas.</p>
+  </div>
+  <div class="cases-grid">
+    <div class="case-card">
+      <span class="case-tag">Cloud</span>
+      <h3>Migración AWS de grupo industrial</h3>
+      <p>Migramos toda la infraestructura on-premise de un grupo con 5 plantas industriales a AWS en 3 meses con cero downtime.</p>
+      <div class="case-result">↓ 42% coste infraestructura</div>
+    </div>
+    <div class="case-card">
+      <span class="case-tag">Ciberseguridad</span>
+      <h3>SOC gestionado para despacho legal</h3>
+      <p>Implantamos un SOC 24/7 y plan de cumplimiento GDPR para un despacho con 200+ empleados y datos altamente sensibles.</p>
+      <div class="case-result">0 incidentes en 18 meses</div>
+    </div>
+    <div class="case-card">
+      <span class="case-tag">IA</span>
+      <h3>Automatización de procesos logísticos</h3>
+      <p>Desarrollamos un sistema de IA que predice demanda y automatiza la gestión de stock para una empresa de distribución.</p>
+      <div class="case-result">↑ 31% eficiencia operativa</div>
+    </div>
+  </div>
+  <div style="margin-top:2.5rem; text-align:center;">
+    <a href="{{ url_for('casos_exito') }}" class="btn btn-ghost">Ver todos los casos →</a>
+  </div>
+</section>
+
+<!-- ── Reviews strip ────────────────────────────────────── -->
+{% if reviews %}
+<section class="reviews-section">
+  <div class="section-header">
+    <div class="badge">Testimonios</div>
+    <h2 class="section-heading">Lo que dicen<br>nuestros clientes</h2>
+  </div>
+  <div class="reviews-grid">
+    {% for r in reviews %}
+    <div class="review-card">
+      <div class="stars">{% for i in range(r.valoracion) %}★{% endfor %}{% for i in range(5 - r.valoracion) %}☆{% endfor %}</div>
+      <blockquote>"{{ r.comentario }}"</blockquote>
+      <div class="review-author">
+        {{ r.nombre }}
+        <small>{{ r.empresa or '' }}</small>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div style="margin-top:2.5rem;text-align:center;">
+    <a href="{{ url_for('resenas') }}" class="btn btn-ghost">Ver todas las reseñas →</a>
+  </div>
+</section>
+{% endif %}
+
+<!-- ── CTA ──────────────────────────────────────────────── -->
+<section class="cta-section" style="border-top:1px solid var(--border);">
+  <h2>¿Listo para transformar tu IT?</h2>
+  <p>Agenda una reunión gratuita de 30 minutos. Sin compromiso, con valor desde el primer minuto.</p>
+  <div class="cta-actions">
+    <a href="{{ url_for('cita') }}" class="btn btn-primary">Pedir Cita Gratuita →</a>
+    <a href="{{ url_for('contacto') }}" class="btn btn-ghost">Enviar un Mensaje</a>
+  </div>
+</section>
+
+{% endblock %}

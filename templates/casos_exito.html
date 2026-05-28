@@ -1,0 +1,319 @@
+{% extends 'base.html' %}
+{% block title %}Casos de Éxito – Nexora IT Services{% endblock %}
+
+{% block head %}
+<style>
+  .page-hero { padding: 6rem 5vw 4rem; border-bottom: 1px solid var(--border); }
+  .page-hero::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 60% 70% at 20% 50%, rgba(123,97,255,.06) 0%, transparent 60%);
+    pointer-events:none;
+  }
+
+  .cases-section { padding: 5rem 5vw; }
+
+  .case-full {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    transition: border-color var(--transition);
+  }
+  .case-full:hover { border-color: rgba(123,97,255,.4); }
+
+  .case-full-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 2rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .case-industry {
+    display: inline-block; padding: 4px 14px; border-radius:100px;
+    font-size:.72rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+    background:rgba(123,97,255,.12); color:var(--accent2);
+    border:1px solid rgba(123,97,255,.25); flex-shrink:0;
+  }
+  .case-full-header-info { flex:1; }
+  .case-full-header-info h2 {
+    font-family:var(--font-display); font-weight:800;
+    font-size:1.3rem; letter-spacing:-.02em; margin-bottom:.35rem;
+  }
+  .case-full-header-info p { color:var(--muted); font-size:.9rem; }
+
+  .case-metrics {
+    display: flex; gap: 1rem; flex-shrink:0; flex-wrap:wrap;
+  }
+  .metric {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: .9rem 1.25rem;
+    text-align:center;
+  }
+  .metric .val {
+    font-family:var(--font-display); font-weight:800; font-size:1.5rem;
+    color: var(--accent); line-height:1;
+  }
+  .metric .lbl { font-size:.72rem; color:var(--muted); margin-top:.2rem; }
+
+  .case-full-body {
+    display: grid; grid-template-columns:1fr 1fr 1fr; gap:0;
+    border-bottom: 1px solid var(--border);
+  }
+  .case-col {
+    padding: 2rem 2.5rem;
+    border-right: 1px solid var(--border);
+  }
+  .case-col:last-child { border-right: none; }
+  .case-col h4 {
+    font-family:var(--font-display); font-size:.75rem; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--accent);
+    margin-bottom:1rem;
+  }
+  .case-col p { color:var(--muted); font-size:.875rem; line-height:1.7; }
+  .case-col ul { list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+  .case-col ul li { color:var(--muted); font-size:.875rem; display:flex; gap:.5rem; align-items:flex-start; }
+  .case-col ul li::before { content:'✓'; color:var(--success); font-weight:700; flex-shrink:0; }
+
+  .case-full-footer {
+    padding: 1.25rem 2.5rem;
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    flex-wrap:wrap;
+  }
+  .case-tags { display:flex; gap:.5rem; flex-wrap:wrap; }
+  .case-tag-sm {
+    padding: 3px 10px; border-radius:6px;
+    font-size:.75rem; font-weight:500;
+    background: var(--surface2); color:var(--muted);
+    border: 1px solid var(--border);
+  }
+  .case-quote {
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    padding: 1.5rem 2.5rem;
+    margin: 0;
+  }
+  .case-quote blockquote {
+    color:var(--muted); font-style:italic; font-size:.95rem; line-height:1.7;
+    margin-bottom:.75rem;
+  }
+  .case-quote cite { font-size:.85rem; font-weight:600; font-style:normal; }
+  .case-quote cite span { color:var(--muted); font-weight:400; }
+
+  /* Stats banner */
+  .stats-banner {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 3.5rem 5vw;
+    display: grid; grid-template-columns: repeat(4,1fr); gap:2rem;
+    text-align:center;
+  }
+  .stats-banner .num { font-family:var(--font-display); font-size:2.5rem; font-weight:800; color:var(--accent); }
+  .stats-banner .lbl { color:var(--muted); font-size:.875rem; margin-top:.25rem; }
+
+  @media (max-width:900px) {
+    .case-full-body { grid-template-columns:1fr; }
+    .case-col { border-right:none; border-bottom: 1px solid var(--border); }
+    .case-col:last-child { border-bottom:none; }
+    .case-full-header { flex-direction:column; }
+    .stats-banner { grid-template-columns:1fr 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero" style="position:relative;">
+  <div class="container">
+    <div class="badge">Casos de Éxito</div>
+    <h1 class="section-heading">Proyectos reales,<br>resultados medibles</h1>
+    <p class="section-sub">Cada proyecto que aparece aquí tiene un cliente que lo avala y unas métricas que lo demuestran. Sin humo, sin slides bonitas vacías.</p>
+  </div>
+</section>
+
+<div class="stats-banner">
+  <div><div class="num">150+</div><div class="lbl">Proyectos completados</div></div>
+  <div><div class="num">98%</div><div class="lbl">Clientes satisfechos</div></div>
+  <div><div class="num">€12M+</div><div class="lbl">Ahorro generado a clientes</div></div>
+  <div><div class="num">8 años</div><div class="lbl">De experiencia acumulada</div></div>
+</div>
+
+<section class="cases-section container">
+
+  <!-- Case 1 -->
+  <div class="case-full">
+    <div class="case-full-header">
+      <div class="case-full-header-info">
+        <span class="case-industry">Industria</span>
+        <h2>Migración Cloud y modernización de infraestructura – Grupo Industrial Ferran</h2>
+        <p>Grupo con 5 plantas de producción, 800 empleados y una infraestructura on-premise con más de 15 años de antigüedad.</p>
+      </div>
+      <div class="case-metrics">
+        <div class="metric"><div class="val">42%</div><div class="lbl">↓ Coste IT</div></div>
+        <div class="metric"><div class="val">0</div><div class="lbl">Downtime migración</div></div>
+        <div class="metric"><div class="val">3 meses</div><div class="lbl">Tiempo proyecto</div></div>
+      </div>
+    </div>
+    <div class="case-full-body">
+      <div class="case-col">
+        <h4>El Reto</h4>
+        <p>Infraestructura fragmentada entre 5 sedes, sin alta disponibilidad, con backups manuales y servidores fuera de soporte. Riesgo operativo crítico y costes crecientes de mantenimiento físico.</p>
+      </div>
+      <div class="case-col">
+        <h4>Nuestra Solución</h4>
+        <ul>
+          <li>Assessment completo de 120+ servidores</li>
+          <li>Arquitectura multi-región en AWS</li>
+          <li>Migración en fases con rollback garantizado</li>
+          <li>SD-WAN para conectividad entre sedes</li>
+          <li>Backup automatizado y DRP testado</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <h4>Resultados</h4>
+        <ul>
+          <li>42% reducción coste infraestructura anual</li>
+          <li>Disponibilidad 99.97% (vs 96% anterior)</li>
+          <li>RTO &lt; 4h en escenario de desastre</li>
+          <li>Acceso remoto seguro para 800 empleados</li>
+          <li>Eliminación total de hardware legacy</li>
+        </ul>
+      </div>
+    </div>
+    <div class="case-quote">
+      <blockquote>"Nexora no nos vendió la nube como solución mágica. Nos hicieron un análisis honesto, nos plantearon riesgos reales y luego ejecutaron con una precisión que no habíamos visto antes en ningún proveedor."</blockquote>
+      <cite>Joan Ferran – CEO, Grupo Industrial Ferran <span>/ Barcelona</span></cite>
+    </div>
+    <div class="case-full-footer">
+      <div class="case-tags">
+        <span class="case-tag-sm">AWS</span>
+        <span class="case-tag-sm">SD-WAN</span>
+        <span class="case-tag-sm">Cloud Migration</span>
+        <span class="case-tag-sm">DRP</span>
+        <span class="case-tag-sm">FinOps</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case 2 -->
+  <div class="case-full">
+    <div class="case-full-header">
+      <div class="case-full-header-info">
+        <span class="case-industry">Legal &amp; Compliance</span>
+        <h2>SOC gestionado y certificación ISO 27001 – Cuatrecasas (filial regional)</h2>
+        <p>Despacho de abogados con 200+ profesionales, datos de clientes confidenciales y requisitos de compliance estrictos.</p>
+      </div>
+      <div class="case-metrics">
+        <div class="metric"><div class="val">0</div><div class="lbl">Incidentes en 18 meses</div></div>
+        <div class="metric"><div class="val">ISO 27001</div><div class="lbl">Certificación obtenida</div></div>
+        <div class="metric"><div class="val">6 meses</div><div class="lbl">Hasta certificación</div></div>
+      </div>
+    </div>
+    <div class="case-full-body">
+      <div class="case-col">
+        <h4>El Reto</h4>
+        <p>Necesidad de demostrar seguridad a clientes corporativos exigentes. Gaps significativos en controles de seguridad, sin política de accesos centralizada y sin registro de incidentes formalizado.</p>
+      </div>
+      <div class="case-col">
+        <h4>Nuestra Solución</h4>
+        <ul>
+          <li>GAP Analysis completo ISO 27001</li>
+          <li>Implementación SIEM con Microsoft Sentinel</li>
+          <li>EDR en todos los endpoints</li>
+          <li>IAM centralizado (Azure AD + PAM)</li>
+          <li>Plan de formación y concienciación</li>
+          <li>Acompañamiento auditoría certificadora</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <h4>Resultados</h4>
+        <ul>
+          <li>Certificación ISO 27001 en 6 meses</li>
+          <li>0 incidentes de seguridad en 18 meses de SOC</li>
+          <li>100% empleados formados en ciberseguridad</li>
+          <li>Reducción 80% tiempo respuesta incidentes</li>
+          <li>3 nuevos contratos ganados gracias al certificado</li>
+        </ul>
+      </div>
+    </div>
+    <div class="case-quote">
+      <blockquote>"La ISO 27001 no era un capricho, era una exigencia de nuestros clientes. Nexora nos llevó hasta la certificación de forma ordenada, sin paralizarnos, y hoy es un argumento de venta real."</blockquote>
+      <cite>Marta Vidal – Directora de Operaciones <span>/ Valencia</span></cite>
+    </div>
+    <div class="case-full-footer">
+      <div class="case-tags">
+        <span class="case-tag-sm">ISO 27001</span>
+        <span class="case-tag-sm">SOC</span>
+        <span class="case-tag-sm">Microsoft Sentinel</span>
+        <span class="case-tag-sm">IAM</span>
+        <span class="case-tag-sm">EDR</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case 3 -->
+  <div class="case-full">
+    <div class="case-full-header">
+      <div class="case-full-header-info">
+        <span class="case-industry">Logística &amp; Distribución</span>
+        <h2>IA aplicada a gestión de stock y predicción de demanda – Distrimad</h2>
+        <p>Empresa de distribución con 45.000 referencias de producto, 12 almacenes y un proceso de previsión de demanda completamente manual.</p>
+      </div>
+      <div class="case-metrics">
+        <div class="metric"><div class="val">31%</div><div class="lbl">↑ Eficiencia</div></div>
+        <div class="metric"><div class="val">€900K</div><div class="lbl">Ahorro anual stock</div></div>
+        <div class="metric"><div class="val">94%</div><div class="lbl">Precisión predicción</div></div>
+      </div>
+    </div>
+    <div class="case-full-body">
+      <div class="case-col">
+        <h4>El Reto</h4>
+        <p>Exceso de stock en productos de baja rotación y roturas frecuentes en los de alta demanda. Previsión basada en experiencia del equipo sin datos estructurados. Pérdidas estimadas de €900K anuales por ineficiencia de stock.</p>
+      </div>
+      <div class="case-col">
+        <h4>Nuestra Solución</h4>
+        <ul>
+          <li>Data pipeline desde ERP + variables externas</li>
+          <li>Modelo de ML para forecasting por SKU</li>
+          <li>Dashboard en tiempo real por almacén</li>
+          <li>API de integración con sistema de compras</li>
+          <li>Reentrenamiento automático mensual</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <h4>Resultados</h4>
+        <ul>
+          <li>94% precisión en predicción a 30 días</li>
+          <li>€900K ahorro anual en inmovilizado de stock</li>
+          <li>Roturas de stock reducidas un 67%</li>
+          <li>31% mejora en eficiencia operativa global</li>
+          <li>ROI del proyecto en 4 meses</li>
+        </ul>
+      </div>
+    </div>
+    <div class="case-quote">
+      <blockquote>"Llevábamos 20 años gestionando el stock a ojo. En 6 meses con Nexora teníamos un modelo que predice la demanda mejor que nuestros mejores compradores. Es un antes y un después."</blockquote>
+      <cite>Roberto Manzano – Director de Operaciones, Distrimad <span>/ Madrid</span></cite>
+    </div>
+    <div class="case-full-footer">
+      <div class="case-tags">
+        <span class="case-tag-sm">Machine Learning</span>
+        <span class="case-tag-sm">Python</span>
+        <span class="case-tag-sm">Data Pipeline</span>
+        <span class="case-tag-sm">MLOps</span>
+        <span class="case-tag-sm">ERP Integration</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section style="padding:4rem 5vw; text-align:center; border-top:1px solid var(--border);">
+  <h2 class="section-heading" style="font-size:clamp(1.5rem,3vw,2.2rem); margin-bottom:1rem;">¿Tu empresa puede ser el próximo caso de éxito?</h2>
+  <p class="section-sub" style="margin:0 auto 2rem;">Cuéntanos tu reto. La primera sesión es gratuita y sin compromiso.</p>
+  <a href="{{ url_for('cita') }}" class="btn btn-primary">Solicitar Cita Gratuita →</a>
+</section>
+{% endblock %}
